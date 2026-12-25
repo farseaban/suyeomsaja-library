@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT는 술술 푸는 문장을 사람은 왜 못 알아들을까?</title>
+<meta name="description" content="절을 여러 겹 끼워 넣은 문장을 AI는 풀고 사람은 놓칩니다. 사람은 서술어를 만나지 못한 주어를 여럿 기억하기 어렵기 때문입니다. 계약서 연구와 함께 읽기 쉽게 고치는 법을 봅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --ink:#33313F; --sub:#6E6B7B; --line:#E4E0DA; --paper:#FFFFFF; --card:#FBF9F6;
+    --lav:#D9D3F7; --lav-d:#7466C2; --mint:#CDEBDD; --mint-d:#3F8F6E;
+    --peach:#FBD9C6; --peach-d:#C06A45; --sky:#CFE3F6; --sky-d:#3E7DB0;
+    --butter:#F8E8B0; --butter-d:#A9861F; --rose:#F6CCD8; --rose-d:#B24E6E;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+       font-size:17px;line-height:1.85;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  article{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+  .kicker{font-size:14px;color:var(--lav-d);font-weight:700;letter-spacing:.02em}
+  h1{font-size:30px;line-height:1.35;margin:.3em 0 .5em;letter-spacing:-.02em}
+  .meta{font-size:14px;color:var(--sub);margin-bottom:28px}
+  .meta b{color:var(--ink)}
+  h2{font-size:23px;line-height:1.4;margin:2.4em 0 .8em;padding-bottom:.35em;border-bottom:2px solid var(--line)}
+  h3{font-size:19px;margin:1.8em 0 .6em}
+  p{margin:0 0 1.15em}
+  strong{background:linear-gradient(transparent 62%,var(--butter) 62%);font-weight:700}
+  a{color:var(--sky-d);text-underline-offset:3px}
+  ul,ol{padding-left:1.3em} li{margin:.3em 0}
+  .lead-quote{font-size:21px;font-weight:700;margin:0 0 .8em}
+  figure{margin:2em 0}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:14px;color:var(--sub);margin-top:.6em;line-height:1.6}
+  sup.fn{font-size:.68em;line-height:0;margin-left:1px}
+  sup.fn a{text-decoration:none;font-weight:700;color:var(--lav-d)}
+  .key{background:#FFF8E0;border-left:5px solid var(--butter-d);border-radius:10px;padding:16px 20px;margin:1.6em 0}
+  .key .label{font-weight:800;color:var(--butter-d)}
+  .caution{background:#FDF0EA;border-left:5px solid var(--peach-d);border-radius:10px;padding:14px 20px;margin:1.6em 0;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:1.4em 0}
+  th{background:var(--lav);text-align:left;padding:10px 12px}
+  td{border-bottom:1px solid var(--line);padding:10px 12px}
+  tr.hl td{background:#FDF0EA}
+  blockquote.quote{margin:1.6em 0;padding:16px 22px;border-left:4px solid var(--sky-d);background:#F2F7FC;border-radius:0 10px 10px 0}
+  blockquote.quote p{margin:0 0 .4em;font-size:17px}
+  blockquote.quote cite{font-style:normal;font-size:14px;color:var(--sub)}
+  .faq dt{font-weight:800;margin-top:1.2em}
+  .faq dd{margin:.35em 0 0}
+  .expert-note blockquote{margin:0;padding:22px 26px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+  .expert-note blockquote p:last-child{margin-bottom:0}
+  hr{border:0;border-top:1px dashed var(--line);margin:2.6em 0}
+  .disclaimer{font-size:14px;color:var(--sub);background:var(--card);padding:12px 16px;border-radius:10px}
+  .refs{font-size:14px;line-height:1.7;margin-top:2.4em}
+  .refs h3{font-size:16px}
+  .refs li:target{background:#FFF8E0}
+  .refs a.back{text-decoration:none;margin-left:4px}
+  @media (max-width:520px){ body{font-size:16px} h1{font-size:25px} h2{font-size:20px} }
+</style>
+</head>
+<body>
+<article>
+<h1>ChatGPT는 술술 푸는 문장을 사람은 왜 못 알아들을까? — 읽다가 막히는 문장의 구조와 고치는 법</h1>
+<div class="meta">2026-12-26 · 약 3분 분량 · 글 수염사자</div>
+
+<p>"민수는 지영이 철수가 거짓말했다고 말했다고 믿는다." 문법에 맞는 문장이지만 한 번 읽어서는 알아듣기 어렵습니다. 그런데 "철수가 거짓말했다고 지영이 말했다고 민수는 믿는다"로 순서를 바꾸면 같은 뜻인데도 훨씬 쉽습니다. 앞 문장에서는 주어 셋이 먼저 나와서, 서술어가 나올 때까지 셋을 모두 기억하고 있어야 하기 때문입니다. <strong>사람은 서술어를 아직 만나지 못한 주어를 한꺼번에 여럿 기억하기 어려워서 막힙니다.</strong></p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" width="100%" role="img" aria-labelledby="t-1 d-1" font-family="'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif">
+<title id="t-1">같은 뜻을 가진 두 문장에서 주어와 서술어의 거리</title>
+<desc id="d-1">주어 민수, 지영, 철수가 먼저 나오는 문장에서는 주어와 서술어를 잇는 선이 세 겹으로 겹치고, 순서를 바꾼 문장에서는 주어마다 바로 뒤의 서술어와 이어진다.</desc>
+<rect width="680" height="370" rx="18" fill="#FBF9F6"/>
+<text x="32" y="44" font-size="20" font-weight="700" fill="#33313F">같은 뜻을 가진 두 문장에서 주어와 서술어의 거리</text>
+<text x="32" y="84" font-size="15" font-weight="700" fill="#6E6B7B">주어 셋이 먼저 나오는 문장</text>
+<text x="75" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#7466C2">민수는</text><text x="180" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#3F8F6E">지영이</text><text x="285" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#C06A45">철수가</text><text x="410" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#C06A45">거짓말했다고</text><text x="530" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#3F8F6E">말했다고</text><text x="620" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#7466C2">믿는다</text>
+<path d="M285 130 V148 H410 V130" fill="none" stroke="#C06A45" stroke-width="2.4" stroke-linejoin="round"/><path d="M180 130 V170 H530 V130" fill="none" stroke="#3F8F6E" stroke-width="2.4" stroke-linejoin="round"/><path d="M75 130 V192 H620 V130" fill="none" stroke="#7466C2" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="15" font-weight="700" fill="#6E6B7B">순서를 바꾼 문장</text>
+<text x="75" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="#C06A45">철수가</text><text x="195" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="#C06A45">거짓말했다고</text><text x="320" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="#3F8F6E">지영이</text><text x="425" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="#3F8F6E">말했다고</text><text x="530" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="#7466C2">민수는</text><text x="620" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="#7466C2">믿는다</text>
+<path d="M75 286 V304 H195 V286" fill="none" stroke="#C06A45" stroke-width="2.4" stroke-linejoin="round"/><path d="M320 286 V304 H425 V286" fill="none" stroke="#3F8F6E" stroke-width="2.4" stroke-linejoin="round"/><path d="M530 286 V304 H620 V286" fill="none" stroke="#7466C2" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="32" y="346" font-size="13" fill="#6E6B7B">같은 색이 주어와 서술어의 짝</text>
+</svg>
+<figcaption>선 하나가 주어와 서술어 한 쌍입니다. 위 문장에서는 '철수가'를 읽는 순간 주어 셋이 모두 서술어를 만나지 못한 상태입니다.</figcaption>
+</figure>
+<h2>영어를 쓰는 사람은 두 겹에서 막힌다</h2>
+<p>영어에서는 문장 가운데에 절을 끼워 넣을 때 같은 일이 생깁니다. MIT의 에드워드 깁슨은 1998년 논문에서 절을 두 겹 끼운 문장은 대부분의 사람이 처리하지 못한다고 썼습니다. 그는 짝이 되는 말을 오래 기다릴수록 기억의 부담이 커진다고 설명했습니다<sup class="fn"><a id="cite-1" href="#ref-1">[1]</a></sup>.</p>
+<p>깁슨은 이듬해 제임스 토머스와 함께 이런 문장에서 동사를 빼 보았습니다. "The patient who the nurse who the clinic had hired admitted met Jack"은 병원이 고용한 간호사가 입원시킨 환자가 잭을 만났다는 뜻입니다. 여기서 '입원시킨'에 해당하는 admitted를 빼면 틀린 문장이 됩니다. 그런데 사람들은 이렇게 가운데 동사가 빠진 문장을 온전한 문장만큼 받아들일 만하다고 평가했습니다. 연구진은 읽는 사람이 앞에 나온 말의 일부를 잊었다고 보았습니다<sup class="fn"><a id="cite-2" href="#ref-2">[2]</a></sup>.</p>
+<h2>AI는 앞에 나온 말을 거리와 상관없이 참조한다</h2>
+<p>신경언어학자 요세프 그로진스키는 ChatGPT에 절을 여섯 겹 끼운 문장을 주었더니 양파 껍질을 벗기듯 풀어냈다고 말합니다<sup class="fn"><a id="cite-3" href="#ref-3">[3]</a></sup>. ChatGPT 같은 언어모델의 바탕인 트랜스포머는 멀리 떨어진 말 사이의 관계도 거리와 상관없이 계산하도록 만든 구조입니다<sup class="fn"><a id="cite-4" href="#ref-4">[4]</a></sup>.</p>
+<p>딥마인드의 앤드루 램피넌은 겹친 문장에서 안쪽 주어에 맞는 동사가 단수형인지 복수형인지 고르는 시험을 언어모델에 냈습니다. 예시 없이 풀 때는 까다로운 문장에서 많이 틀렸지만, 예시 여덟 개를 먼저 보여 주자 오답률이 모두 10% 아래로 내려갔습니다. 40번 연습한 사람들보다 나은 성적입니다. 다만 사람은 이탈리아어로, 모델은 영어로 풀었습니다<sup class="fn"><a id="cite-5" href="#ref-5">[5]</a></sup>.</p>
+<h2>계약서가 어려운 까닭도 끼워 넣은 절에 있다</h2>
+<p>한 겹만 끼운 절도 기억에 부담을 줍니다. 깁슨이 참여한 연구진이 2022년에 영어 계약서를 분석했더니, 가운데에 끼운 절이 한 문장에 평균 0.73개로 일반 영어 글의 0.27개보다 많았습니다. 연구진은 계약서 문체로 쓴 글과 내용이 같은 쉬운 글을 108명에게 읽혔습니다. 사람들은 계약서 문체에서 내용의 35.3%를, 쉬운 글에서 42.4%를 기억해 냈습니다. 쉬운 글에서는 어려운 낱말과 수동태도 함께 고쳤는데, 요소별로 어림해 보니 끼워 넣은 절의 영향이 가장 컸습니다<sup class="fn"><a id="cite-6" href="#ref-6">[6]</a></sup>. 2023년 실험에서는 변호사들도 계약서 문체로 쓴 글을 덜 기억하고 덜 이해했습니다<sup class="fn"><a id="cite-7" href="#ref-7">[7]</a></sup>.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 214" width="100%" role="img" aria-labelledby="t-2 d-2" font-family="'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif">
+<title id="t-2">한 문장에 끼워 넣은 절의 평균 개수</title>
+<desc id="d-2">가운데에 끼운 절이 영어 계약서에는 한 문장에 평균 0.73개, 일반 영어 글에는 0.27개 있다.</desc>
+<rect width="680" height="214" rx="18" fill="#FBF9F6"/>
+<text x="32" y="44" font-size="20" font-weight="700" fill="#33313F">한 문장에 끼워 넣은 절의 평균 개수</text>
+<text x="32" y="92" font-size="16" font-weight="700" fill="#33313F">영어 계약서</text><rect x="190" y="70" width="347" height="32" rx="8" fill="#FBD9C6"/><text x="549" y="92" font-size="17" font-weight="800" fill="#C06A45">0.73개</text><text x="32" y="142" font-size="16" font-weight="700" fill="#33313F">일반 영어 글</text><rect x="190" y="120" width="128" height="32" rx="8" fill="#CFE3F6"/><text x="330" y="142" font-size="17" font-weight="800" fill="#3E7DB0">0.27개</text>
+<text x="32" y="190" font-size="13" fill="#6E6B7B">자료: Martínez 등(2022)[6], 약 1,000만 단어 분석</text>
+</svg>
+<figcaption>계약서는 문장 가운데에 끼운 절이 일반 글의 두 배를 넘습니다.</figcaption>
+</figure>
+<h2>끼운 절을 꺼내 따로 쓰면 읽기 쉽다</h2>
+<p>연구진은 끼워 넣은 절을 꺼내 별도의 문장으로 썼습니다<sup class="fn"><a id="cite-6b" href="#ref-6">[6]</a></sup>. 영어로 한 연구이지만 한국어 문장도 같은 방법으로 고쳐 볼 수 있습니다. "회사는 고객이 회사가 보낸 안내문을 받은 날부터 30일 안에 해지를 신청하면 남은 요금을 돌려준다"에는 주어 셋이 앞에 몰려 있습니다. 이 문장은 "회사가 고객에게 안내문을 보낸다. 고객이 안내문을 받은 날부터 30일 안에 해지를 신청하면 회사는 남은 요금을 돌려준다"로 나눌 수 있습니다. 글을 다 쓴 뒤 문장마다 주어와 서술어를 찾아, 그 사이에 다른 주어가 끼어 있는 문장부터 나누면 됩니다.</p>
+
+<section class="refs">
+  <h3>참고문헌</h3>
+  <ol>
+    <li id="ref-1">Gibson, E. Linguistic complexity: locality of syntactic dependencies. <i>Cognition</i> 68(1): 1–76, 1998. <a href="https://doi.org/10.1016/S0010-0277(98)00034-1">doi:10.1016/S0010-0277(98)00034-1</a> <a class="back" href="#cite-1">↩</a></li>
+    <li id="ref-2">Gibson, E., Thomas, J. Memory Limitations and Structural Forgetting: The Perception of Complex Ungrammatical Sentences as Grammatical. <i>Language and Cognitive Processes</i> 14(3): 225–248, 1999. <a href="https://doi.org/10.1080/016909699386293">doi:10.1080/016909699386293</a> <a class="back" href="#cite-2">↩</a></li>
+    <li id="ref-3">Machine Learning Street Talk. Chomsky’s Mentee on Language and AI — Yosef Grodzinsky (인터뷰 영상), 2026-12-24. <a href="https://www.youtube.com/watch?v=gNyceR67wOg">링크</a> <a class="back" href="#cite-3">↩</a></li>
+    <li id="ref-4">Vaswani, A. 등. Attention Is All You Need. arXiv:1706.03762, 2017. <a href="https://arxiv.org/abs/1706.03762">링크</a> <a class="back" href="#cite-4">↩</a></li>
+    <li id="ref-5">Lampinen, A. K. Can language models handle recursively nested grammatical structures? A case study on comparing models and humans. arXiv:2210.15303, 2022(2023년 3판). <a href="https://arxiv.org/abs/2210.15303">링크</a> <a class="back" href="#cite-5">↩</a></li>
+    <li id="ref-6">Martínez, E., Mollica, F., Gibson, E. Poor writing, not specialized concepts, drives processing difficulty in legal language. <i>Cognition</i> 224: 105070, 2022. <a href="https://doi.org/10.1016/j.cognition.2022.105070">doi:10.1016/j.cognition.2022.105070</a>. 수치는 <a href="https://osf.io/preprints/psyarxiv/hfbdt">저자 공개본</a>에서 확인 <a class="back" href="#cite-6">↩</a></li>
+    <li id="ref-7">Martínez, E., Mollica, F., Gibson, E. Even lawyers do not like legalese. <i>PNAS</i> 120(23): e2302672120, 2023. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10266064/">원문</a> <a class="back" href="#cite-7">↩</a></li>
+  </ol>
+</section>
+
+</article>
+</body>
+</html>
