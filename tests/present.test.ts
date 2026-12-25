@@ -154,7 +154,7 @@ describe('presentPost — block order', () => {
     expect(want.length).toBeGreaterThan(0)
     expect(blockTexts(presentPost(src).body)).toEqual(want)
   })
-  it('real posts do carry 680-wide diagrams and one table of sentences', () => {
+  it('real posts do carry 680-wide diagrams and no table of sentences', () => {
     const real = files.filter((f) => f.startsWith('posts/')).map((f) => [f, presentPost(extractPost(readFileSync(f, 'utf8')).articleHtml).body] as const)
     // 사용자 11/08: 다른 블로그에서 옮겨 온 시·에세이는 도해가 없다. 도해가 있는 글은 빠짐없이 감싸개를 받는다
     const withSvg = real.filter(([, b]) => b.includes('<svg'))
@@ -162,6 +162,7 @@ describe('presentPost — block order', () => {
     // 감싸개는 넓은 도해(viewBox 폭 600 이상)만 받는다 — 세로형 도해(예: 폭 420)는 폰에서도 밀어 볼 필요가 없다(11/10)
     const hasWide = (b: string) => [...b.matchAll(/<svg[^>]*viewBox="[\d.]+ [\d.]+ ([\d.]+) /g)].some((m) => Number(m[1]) >= 600)
     expect(withSvg.filter(([, b]) => hasWide(b) && !b.includes('s-fig-scroll')).map(([f]) => f)).toEqual([])
-    expect(real.filter(([, b]) => b.includes('data-prose')).map(([f]) => f)).toEqual(['posts/misattributed-quotes/post.html'])
+    // 문장이 든 표는 명언 글 하나에 있었는데 글을 다시 쓰며 뺐다(12/25). 변환 자체는 위의 만든 표로 검사한다
+    expect(real.filter(([, b]) => b.includes('data-prose')).map(([f]) => f)).toEqual([])
   })
 })

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude와 수학자가 리만 가설을 증명했다는데, 왜 설명하는 사람이 없을까?</title>
-<meta name="description" content="2026년 11월 20일 레벤트 알푀게가 Claude와 함께 찾은 리만 가설의 증명을 Lean 코드 1,700만 줄로 공개했다. Lean 단체들은 하루 뒤 인증했지만 사람이 읽을 증명은 아직 없다. 검증 기록과 당사자의 노트, 소수(素數)라는 이름과 쓰임을 원 자료로 따라간다.">
+<meta name="description" content="2026년 11월 20일 공개된 리만 가설의 증명은 컴퓨터 검사를 통과했지만 사람이 읽을 논문은 아직 없습니다. 검사가 확인한 것과 남은 절차를 당사자의 노트와 검증 기록으로 따라갑니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
   :root{
@@ -59,33 +59,13 @@
 </head>
 <body>
 <article>
-<h1>Claude와 수학자가 리만 가설을 증명했다는데, 왜 설명하는 사람이 없을까? — 1,700만 줄 증명과 소수라는 이름</h1>
-<div class="meta">2026-11-24 · 약 10분 분량 · 글 수염사자</div>
+<h1>Claude와 수학자가 리만 가설을 증명했다는데, 왜 설명하는 사람이 없을까?</h1>
+<div class="meta">2026-11-24 · 약 4분 분량 · 글 수염사자</div>
 
-<!-- 1. 도입 -->
-<p class="lead-quote">"리만 가설이 풀렸다는데, 풀이를 읽은 사람이 있나요?"</p>
-<p>2026년 11월 20일, 수학자 레벤트 알푀게(Levent Alpöge)가 리만 가설의 증명을 공개했습니다. 증명은 Lean이라는 증명 검사 언어로 쓴 코드 1,700만 줄입니다<sup class="fn"><a id="cite-1" href="#ref-1">[1]</a></sup>. 하루 뒤 Lean을 관리하는 두 단체가 명제와 증명이 모두 옳다고 인증했습니다<sup class="fn"><a id="cite-1b" href="#ref-1">[1]</a></sup>.</p>
-<p>사람이 읽을 논문은 아직 없습니다. 알푀게는 증명 주변의 수학을 자신도 다 익히지 못한 채 세상에 내놓는다고 적었습니다<sup class="fn"><a id="cite-2" href="#ref-2">[2]</a></sup>.</p>
-<p><strong>컴퓨터는 이 증명을 검사해 통과시켰고, 증명을 처음부터 끝까지 설명할 수 있는 사람은 아직 없습니다.</strong></p>
-
-<!-- 2. 사건 -->
-<h2>리만 가설을 정말 증명했을까?</h2>
-<p>리만 가설은 소수에 관한 문제입니다. 클레이 수학연구소는 이 가설을 이렇게 요약합니다. 방정식 ζ(s) = 0의 의미 있는 해는 모두 하나의 수직선 위에 있다<sup class="fn"><a id="cite-3" href="#ref-3">[3]</a></sup>. ζ는 리만 제타 함수입니다. 알푀게는 이 가설이 일정한 크기의 소수가 몇 개인지를 가장 정밀하게 통제하는 문제라고 설명합니다<sup class="fn"><a id="cite-2b" href="#ref-2">[2]</a></sup>.</p>
-<p>알푀게는 Anthropic에서 일하는 수학자입니다<sup class="fn"><a id="cite-4" href="#ref-4">[4]</a></sup>. 그가 올린 4쪽짜리 노트의 첫머리는 이렇습니다.</p>
-<blockquote class="quote">
-  <p>"저는 Claude와 함께 리만 가설의 증명을 찾았다고 믿습니다."</p>
-  <cite>— 레벤트 알푀게, 2026년 11월 20일 공개 노트 (필자 번역)<sup class="fn"><a id="cite-2c" href="#ref-2">[2]</a></sup></cite>
-</blockquote>
-<p>노트에는 Claude가 정리한 작업 일지가 있습니다. 첫 항목의 날짜는 10월 6일입니다. 마지막 항목은 11월 16일이고 내용은 'GRH' 한 단어입니다. GRH는 일반화 리만 가설의 약자입니다. 알푀게는 일요일 밤 늦게 일이 끝났다고 적었습니다<sup class="fn"><a id="cite-2d" href="#ref-2">[2]</a></sup>. 11월 15일이 일요일입니다. 일지의 첫 날짜에서 40일 뒤입니다.</p>
-<p>그는 증명을 압축 파일 14개로 나누어 자기 누리집에 올렸습니다<sup class="fn"><a id="cite-2e" href="#ref-2">[2]</a></sup>. Lean FRO와 Mathlib Initiative는 11월 21일 공동 성명을 냈습니다. 성명에 적힌 검사는 네 가지입니다<sup class="fn"><a id="cite-1c" href="#ref-1">[1]</a></sup>.</p>
-<ul>
-  <li><strong>명제 확인</strong> — 리만 가설의 명제는 수학 라이브러리 Mathlib에 이미 있었습니다. Lean과 정수론 전문가들이 그 명제를 미리 검토해 두었습니다.</li>
-  <li><strong>컴파일</strong> — 수십 명이 각자 컴퓨터에서 라이브러리를 컴파일했고 오류는 나오지 않았습니다.</li>
-  <li><strong>명제 대조</strong> — 서로 독립인 도구 두 개가 알푀게의 정리와 Mathlib의 명제가 같은지 비교했습니다.</li>
-  <li><strong>증명 검사</strong> — Lean 공식 커널과 독립 검사기 여러 개가 증명을 검사했습니다.</li>
-</ul>
-<p>MIT의 앤드루 서덜랜드는 따로 검증 기록을 공개했습니다. 모듈 17만 5,187개가 모두 컴파일을 통과했습니다. 핵심 정리 다섯 개는 Lean의 표준 공리 세 개만 썼습니다. 검사기에 넣는 증명 파일은 압축을 풀면 약 61.6기가바이트입니다. Lean 기본 커널은 이 파일을 48시간 3분 동안 검사했고 11월 22일에 통과시켰습니다<sup class="fn"><a id="cite-5" href="#ref-5">[5]</a></sup>.</p>
-
+<p>수학자 레벤트 알푀게(Levent Alpöge)가 2026년 11월 20일에 공개한 리만 가설의 증명은 코드 1,700만 줄입니다. 컴퓨터가 증명을 검사할 수 있도록 Lean이라는 언어로 썼고, Lean을 관리하는 두 단체는 하루 뒤 명제와 증명이 모두 옳다고 인증했습니다<sup class="fn"><a id="cite-1" href="#ref-1">[1]</a></sup>. 하지만 사람이 읽을 논문은 11월 23일까지 나오지 않았습니다. <strong>증명이 컴퓨터가 검사할 코드로만 나와 있고 수학자들은 그 안의 생각을 아직 읽지 못했기 때문에, 처음부터 끝까지 설명할 수 있는 사람이 없습니다.</strong></p>
+<h2>컴퓨터는 가설이 공리에서 따라 나오는지 검사했다</h2>
+<p>리만 가설은 소수(素數)에 관한 문제입니다. 클레이 수학연구소의 요약으로는 방정식 ζ(s) = 0의 의미 있는 해가 모두 하나의 수직선 위에 있다는 가설입니다<sup class="fn"><a id="cite-2" href="#ref-2">[2]</a></sup>. 알푀게는 Anthropic에서 일하는 수학자이고<sup class="fn"><a id="cite-3" href="#ref-3">[3]</a></sup>, Claude와 함께 이 가설의 증명을 찾았다고 믿는다고 노트에 적었습니다<sup class="fn"><a id="cite-4" href="#ref-4">[4]</a></sup>.</p>
+<p>MIT의 앤드루 서덜랜드가 낸 검증 기록에 따르면, Lean에서 증명을 검사하는 기본 커널은 48시간 3분 동안 돌아간 끝에 11월 22일 증명을 통과시켰습니다. 이는 Lean으로 쓴 명제가 표준 공리 세 개에서 따라 나온다는 뜻입니다. 다만 커널이 옳게 동작하고, 증명에 쓴 수학 라이브러리의 정의가 수학자들이 뜻한 그대로라는 전제가 붙습니다<sup class="fn"><a id="cite-5" href="#ref-5">[5]</a></sup>.</p>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="100%" role="img" aria-labelledby="t-1 d-1" font-family="'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif">
 <title id="t-1">리만 가설 증명의 작업과 검증 일정</title>
@@ -117,115 +97,20 @@
 <text x="340" y="231" font-size="14" text-anchor="middle" fill="#33313F">코드 1,700만 줄 · 모듈 175,187개 · 기본 커널 검사 48시간 3분</text>
 <text x="32" y="272" font-size="12" fill="#6E6B7B">자료: 알푀게 노트, Lean FRO·Mathlib Initiative 성명, 서덜랜드 검증 기록 · 모두 2026년</text>
 </svg>
-<figcaption>알푀게의 작업 일지는 2026년 10월 6일에 시작합니다. 작업은 11월 15일 밤에 끝났고 그는 20일에 Lean 코드를 공개했습니다. 두 단체가 21일에 인증했고, Lean 기본 커널은 48시간 3분 동안 검사한 끝에 22일에 증명을 통과시켰습니다.</figcaption>
+<figcaption>작업 일지의 첫 항목부터 기본 커널의 검사가 끝난 날까지입니다.</figcaption>
 </figure>
-
-<p>검사 범위에는 경계가 있습니다. 두 단체가 인증한 명제는 리만 가설입니다. 서덜랜드가 검사한 정리에는 디리클레 L-함수에 대한 일반화 리만 가설도 있습니다. 데데킨트 제타 함수와 헤케 L-함수, 일반 보형 L-함수는 검사한 명제에 들어 있지 않습니다<sup class="fn"><a id="cite-5b" href="#ref-5">[5]</a></sup>.</p>
-<p>검사 통과의 뜻도 서덜랜드가 적어 두었습니다. Lean으로 쓴 명제가 표준 공리 세 개에서 따라 나온다는 사실을 커널이 확인했다는 뜻입니다. 이 결론은 커널이 옳게 동작하고 Mathlib의 정의가 수학자들이 뜻한 그대로라는 전제 위에 섭니다<sup class="fn"><a id="cite-5c" href="#ref-5">[5]</a></sup>. 그의 기록에는 11월 23일에도 실행 중인 검사가 두 개 있습니다<sup class="fn"><a id="cite-5d" href="#ref-5">[5]</a></sup>.</p>
-<p>Association for Human Mathematics(AHM)라는 단체는 발표 당일 성명을 냈습니다.</p>
+<h2>사람이 읽는 글로 바꾸면 25만 쪽이 넘는다</h2>
+<p>알푀게는 증명을 사람이 읽는 글로도 뽑아 보았는데, 분량이 25만 쪽을 넘었습니다. 첫 정리는 해의 실수부가 1/2과 다르면 1/2보다 크거나 작다는 말로 시작했습니다. 형식 증명은 사람이라면 건너뛸 이런 단계도 모두 적기 때문에 길어집니다. 그래서 그는 읽을 수 없는 문서를 올리는 일이 부적절하다고 보고 Lean 코드만 공개했습니다<sup class="fn"><a id="cite-4b" href="#ref-4">[4]</a></sup>. 한 단체는 발표 당일 이런 성명을 냈습니다.</p>
 <blockquote class="quote">
   <p>"지금 이 문서에 책임을 지거나 이 문서를 이해한다고 말할 수 있는 사람은 없습니다."</p>
-  <cite>— Association for Human Mathematics 성명, 2026년 11월 20일 (필자 번역)<sup class="fn"><a id="cite-4b" href="#ref-4">[4]</a></sup></cite>
+  <cite>— Association for Human Mathematics 성명, 2026년 11월 20일 (필자 번역)<sup class="fn"><a id="cite-3b" href="#ref-3">[3]</a></sup></cite>
 </blockquote>
-<p>상금 절차는 시작하지 않았습니다. 클레이 수학연구소의 규정에 따르면 풀이는 자격을 갖춘 학술지에 실려야 하고, 게재 뒤 2년이 지나야 하며, 세계 수학계가 풀이를 널리 받아들여야 합니다<sup class="fn"><a id="cite-6" href="#ref-6">[6]</a></sup>. 연구소의 리만 가설 쪽에는 풀렸다는 표시가 없습니다<sup class="fn"><a id="cite-3b" href="#ref-3">[3]</a></sup>.</p>
-<div class="caution">11월 23일 기준으로 확인한 사실은 여기까지입니다. Lean 커널과 독립 검사기들은 증명을 통과시켰습니다. 수학자들은 증명의 생각을 아직 읽고 검토하지 못했습니다. 학술지 심사는 시작 전입니다.</div>
-
-<!-- 3. 읽을 수 없는 증명 -->
-<h2>왜 사람이 읽을 증명은 없을까?</h2>
-<p>알푀게는 사람이 읽는 글로도 증명을 뽑아 보았습니다. 분량은 25만 쪽을 넘었습니다. 그가 열어 본 첫 정리는 이런 말로 시작했습니다. 실수에는 순서가 있으므로 해의 실수부 σ가 1/2과 다르면 σ는 1/2보다 크거나 작다<sup class="fn"><a id="cite-2f" href="#ref-2">[2]</a></sup>. 형식 증명은 사람이 건너뛰는 단계를 하나도 건너뛰지 않습니다. 그래서 분량이 이렇게 늘어납니다.</p>
-<p>그는 읽을 수 없는 문서를 올리는 일이 부적절하다고 판단했고 Lean 코드만 공개했습니다. 노트에서 그는 논증이 크게 단순해질 것으로 내다봤습니다. 자신이 논증을 이해하고, 단순화하고, 제대로 된 글로 쓰겠다고도 약속했습니다<sup class="fn"><a id="cite-2g" href="#ref-2">[2]</a></sup>.</p>
-<p>테런스 타오는 발표 당일 블로그에 첫인상을 적었습니다. 초기 분석으로는 이 전략이 랭글랜즈 프로그램과 산술기하학의 최신 성과를 모두 쓰는 듯하다는 내용입니다. 그는 수학계가 증명을 소화하는 데 시간이 걸릴 것이라고 썼습니다. 물어볼 수 있는 사람 저자가 있다는 점도 짚었습니다<sup class="fn"><a id="cite-7" href="#ref-7">[7]</a></sup>.</p>
-<p>수학자들이 해 온 검증은 동료가 논문을 읽고 생각을 따라가는 일입니다. 이번에는 기계가 먼저 검사를 끝냈고, 사람이 읽는 일이 뒤에 남았습니다.</p>
-
-<!-- 4. 이름 -->
-<h2>소수(素數)와 소수(小數)는 왜 이름이 같을까?</h2>
-<p>리만 가설이 다루는 수는 소수(素數)입니다. 2, 3, 5처럼 1과 자기 자신으로만 나누어떨어지는 수입니다. 한국어에는 한글 표기가 같은 낱말이 하나 더 있습니다. 0.5 같은 수를 가리키는 소수(小數)입니다.</p>
-<p>표준 발음은 서로 다릅니다. 국립국어연구원 자료는 素數를 [소쑤]로, 小數를 [소:수]로 적습니다<sup class="fn"><a id="cite-8" href="#ref-8">[8]</a></sup>. 한글로 쓰면 두 낱말은 똑같이 '소수'입니다.</p>
-<p>같은 한자를 쓰는 일본어에서는 두 낱말의 소리가 다릅니다. 素数는 '소스우(そすう)', 小数는 '쇼스우(しょうすう)'로 읽습니다<sup class="fn"><a id="cite-9" href="#ref-9">[9]</a></sup><sup class="fn"><a id="cite-10" href="#ref-10">[10]</a></sup>. 일본은 1881년에 prime number의 번역어를 素数로 정했습니다<sup class="fn"><a id="cite-9b" href="#ref-9">[9]</a></sup>. 중국어는 質數라는 이름을 주로 쓰고 素数를 함께 씁니다<sup class="fn"><a id="cite-11" href="#ref-11">[11]</a></sup>.</p>
-<p>영어 이름 prime은 '첫째'를 뜻하는 라틴어 primus에서 왔습니다. 유클리드는 『원론』 7권에서 이 수를 '첫째 수(prôtos arithmos)'라고 불렀습니다. 다른 수는 모두 소수를 곱해서 만들 수 있고, 소수가 그 곱셈의 첫 재료라는 뜻입니다. 1570년 헨리 빌링슬리가 『원론』을 영어로 옮기면서 prime이라는 말이 자리를 잡았습니다<sup class="fn"><a id="cite-12" href="#ref-12">[12]</a></sup>.</p>
-
-<figure>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="100%" role="img" aria-labelledby="t-2 d-2" font-family="'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif">
-<title id="t-2">세 언어에서 두 수를 부르는 이름</title>
-<desc id="d-2">한국어는 素數와 小數를 모두 한글로 소수라고 적는다. 일본어는 素数를 소스우, 小数를 쇼스우로 읽는다. 영어는 prime number와 decimal로 낱말이 다르다.</desc>
-<rect width="680" height="300" rx="18" fill="#FBF9F6"/>
-<text x="32" y="44" font-size="20" font-weight="700" fill="#33313F">한글로 적으면 두 수의 이름이 같다</text>
-<text x="32" y="124" font-size="14" fill="#6E6B7B">2, 3, 5 …</text>
-<text x="32" y="196" font-size="14" fill="#6E6B7B">0.5, 0.25 …</text>
-<rect x="120" y="66" width="170" height="170" rx="14" fill="#FBD9C6" stroke="#C06A45" stroke-width="1.5"/>
-<text x="205" y="90" font-size="14" font-weight="700" text-anchor="middle" fill="#C06A45">한국어</text>
-<text x="205" y="124" font-size="19" font-weight="700" text-anchor="middle" fill="#33313F">소수 (素數)</text>
-<text x="205" y="146" font-size="13" text-anchor="middle" fill="#33313F">발음 [소쑤]</text>
-<text x="205" y="196" font-size="19" font-weight="700" text-anchor="middle" fill="#33313F">소수 (小數)</text>
-<text x="205" y="218" font-size="13" text-anchor="middle" fill="#33313F">발음 [소:수]</text>
-<rect x="305" y="66" width="170" height="170" rx="14" fill="#CFE3F6" stroke="#3E7DB0" stroke-width="1.5"/>
-<text x="390" y="90" font-size="14" font-weight="700" text-anchor="middle" fill="#3E7DB0">일본어</text>
-<text x="390" y="124" font-size="19" font-weight="700" text-anchor="middle" fill="#33313F">素数</text>
-<text x="390" y="146" font-size="13" text-anchor="middle" fill="#33313F">そすう (소스우)</text>
-<text x="390" y="196" font-size="19" font-weight="700" text-anchor="middle" fill="#33313F">小数</text>
-<text x="390" y="218" font-size="13" text-anchor="middle" fill="#33313F">しょうすう (쇼스우)</text>
-<rect x="490" y="66" width="170" height="170" rx="14" fill="#CDEBDD" stroke="#3F8F6E" stroke-width="1.5"/>
-<text x="575" y="90" font-size="14" font-weight="700" text-anchor="middle" fill="#3F8F6E">영어</text>
-<text x="575" y="124" font-size="19" font-weight="700" text-anchor="middle" fill="#33313F">prime</text>
-<text x="575" y="146" font-size="13" text-anchor="middle" fill="#33313F">라틴어 primus, 첫째</text>
-<text x="575" y="196" font-size="19" font-weight="700" text-anchor="middle" fill="#33313F">decimal</text>
-<text x="575" y="218" font-size="13" text-anchor="middle" fill="#33313F">낱말이 다르다</text>
-<text x="32" y="274" font-size="12" fill="#6E6B7B">자료: 국립국어연구원 표준발음 자료, 일본어 위키백과 素数·小数, PrimePages</text>
-</svg>
-<figcaption>한국어는 素數와 小數를 한글로 똑같이 '소수'라고 적고 발음만 [소쑤]와 [소:수]로 나눕니다. 일본어는 두 낱말을 소스우와 쇼스우로 다르게 읽고, 영어는 prime과 decimal이라는 다른 낱말을 씁니다.</figcaption>
-</figure>
-
-<!-- 5. 쓰임 -->
-<h2>소수는 어디에 쓰일까?</h2>
-<p>바탕에는 정리 하나가 있습니다. 1보다 큰 자연수는 소수의 곱으로 쓸 수 있고, 곱하는 순서를 빼면 그 방법은 하나뿐입니다. 산술의 기본 정리입니다<sup class="fn"><a id="cite-13" href="#ref-13">[13]</a></sup>. 아래 네 가지가 모두 이 성질에서 출발합니다.</p>
-
-<h3>괴델의 불완전성 정리</h3>
-<p>괴델은 수학의 문장을 자연수 하나로 바꾸는 방법이 필요했습니다. 그는 소수의 거듭제곱을 곱하는 방법을 썼습니다. 기호마다 번호를 매기고, 그 번호를 2, 3, 5의 지수 자리에 차례로 올립니다. 소인수분해는 한 가지로만 되므로 곱한 수에서 원래 수열을 틀림없이 되찾습니다<sup class="fn"><a id="cite-13b" href="#ref-13">[13]</a></sup>.</p>
-
-<figure>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="100%" role="img" aria-labelledby="t-3 d-3" font-family="'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif">
-<title id="t-3">소수의 거듭제곱으로 수열을 수 하나로 바꾸는 예</title>
-<desc id="d-3">수열 3, 1, 2를 2의 3제곱 곱하기 3의 1제곱 곱하기 5의 2제곱으로 바꾸면 600이 되고, 600을 소인수분해하면 다시 3, 1, 2를 얻는다.</desc>
-<rect width="680" height="250" rx="18" fill="#FBF9F6"/>
-<text x="32" y="44" font-size="20" font-weight="700" fill="#33313F">수열 하나가 자연수 하나로 바뀐다</text>
-<rect x="32" y="80" width="150" height="76" rx="14" fill="#D9D3F7" stroke="#7466C2" stroke-width="1.5"/>
-<text x="107" y="106" font-size="13" text-anchor="middle" fill="#7466C2">수열</text>
-<text x="107" y="136" font-size="22" font-weight="700" text-anchor="middle" fill="#33313F">3, 1, 2</text>
-<path d="M190 118 H236" stroke="#6E6B7B" stroke-width="2" fill="none"/>
-<path d="M236 118 l-8 -5 v10 z" fill="#6E6B7B"/>
-<rect x="244" y="80" width="230" height="76" rx="14" fill="#F8E8B0" stroke="#A9861F" stroke-width="1.5"/>
-<text x="359" y="106" font-size="13" text-anchor="middle" fill="#A9861F">소수의 지수에 올린다</text>
-<text x="359" y="136" font-size="22" font-weight="700" text-anchor="middle" fill="#33313F">2³ × 3¹ × 5²</text>
-<path d="M482 118 H528" stroke="#6E6B7B" stroke-width="2" fill="none"/>
-<path d="M528 118 l-8 -5 v10 z" fill="#6E6B7B"/>
-<rect x="536" y="80" width="112" height="76" rx="14" fill="#CDEBDD" stroke="#3F8F6E" stroke-width="1.5"/>
-<text x="592" y="106" font-size="13" text-anchor="middle" fill="#3F8F6E">자연수</text>
-<text x="592" y="136" font-size="22" font-weight="700" text-anchor="middle" fill="#33313F">600</text>
-<text x="340" y="190" font-size="14" text-anchor="middle" fill="#33313F">8 × 3 × 25 = 600 · 600을 소인수분해하면 지수 3, 1, 2가 다시 나온다</text>
-<text x="32" y="226" font-size="12" fill="#6E6B7B">자료: 스탠퍼드 철학 백과사전 「괴델 수 매기기」의 예</text>
-</svg>
-<figcaption>수열 3, 1, 2를 소수 2, 3, 5의 지수에 차례로 올리면 2³ × 3¹ × 5² = 600입니다. 600을 소인수분해하면 지수 3, 1, 2가 다시 나오므로 수 하나에서 원래 수열을 되찾을 수 있습니다.</figcaption>
-</figure>
-
-<h3>암호</h3>
-<p>RSA 암호는 1977년에 나왔습니다. 이 암호의 안전성은 큰 소수 두 개를 곱한 수를 다시 두 소수로 쪼개기가 어렵다는 사실과 이어져 있습니다<sup class="fn"><a id="cite-14" href="#ref-14">[14]</a></sup>.</p>
-
-<h3>제타 함수</h3>
-<p>오일러는 1737년 논문에서 자연수 전체에 걸친 합이 소수 전체에 걸친 곱과 같다는 식을 찾았습니다. 오일러 곱이라고 부르는 식입니다<sup class="fn"><a id="cite-15" href="#ref-15">[15]</a></sup>. 이 식의 합 쪽이 제타 함수입니다. 리만 가설이 제타 함수의 해를 묻는데도 소수의 문제가 되는 까닭이 여기 있습니다.</p>
-
-<h3>양자물리</h3>
-<p>수학자 휴 몽고메리는 제타 함수의 해들이 서로 떨어진 간격을 연구하고 있었습니다. 그는 프린스턴 고등연구소의 차 마시는 방에서 물리학자 프리먼 다이슨에게 자신이 얻은 식을 보여 주었습니다. 다이슨은 그 식이 무작위 행렬 이론의 고윳값 간격 식과 같다는 사실을 알아보았습니다<sup class="fn"><a id="cite-16" href="#ref-16">[16]</a></sup>. 무작위 행렬은 물리학자들이 무거운 원자핵의 에너지 준위를 다루려고 쓰던 도구입니다. 앤드루 오들리즈코는 1980년대에 해 약 7천만 개로 몽고메리의 예상을 검사했고, 계산 결과는 예상과 잘 맞았습니다<sup class="fn"><a id="cite-16b" href="#ref-16">[16]</a></sup>.</p>
-<p>이 연결에는 한계가 있습니다. 계산이 보여 준 것은 두 분포가 닮았다는 통계입니다. 몽고메리의 식은 지금도 추측이라는 이름으로 남아 있습니다<sup class="fn"><a id="cite-16c" href="#ref-16">[16]</a></sup>.</p>
-
-<!-- 6. 창의성 -->
-<h2>AI는 멀리 떨어진 지식을 이을 수 있을까?</h2>
-<p>알푀게의 노트에는 증명의 개요가 짧게 나옵니다. 출발점은 스테파노프의 논증입니다. 이 논증은 함수체라는 다른 대상에서 리만 가설에 해당하는 정리를 증명하는 방법입니다. 논증은 '중복도'라는 성질을 씁니다. 알푀게는 정수에서는 중복도를 찾기 어렵다고 적었습니다<sup class="fn"><a id="cite-2h" href="#ref-2">[2]</a></sup>.</p>
-<p>알푀게와 Claude는 보형 형식 쪽의 도구인 세타 올림(theta lift)을 사슬로 이어 중복도를 흉내 내는 길을 택했습니다. 사슬의 길이를 정한 쪽은 Claude입니다. 길이 X인 합에 대해 Claude는 사슬 길이를 X의 제곱근으로 잡자고 제안했습니다. 알푀게는 이 제안을 "동료 수학자들이 의자에서 떨어질 한 줄"로 꼽았습니다<sup class="fn"><a id="cite-2i" href="#ref-2">[2]</a></sup>.</p>
-<p>역할 분담도 노트에 있습니다. 알푀게는 서로 다른 두 생각을 합치는 방향을 자신이 잡았다고 적었습니다. 그 뒤로는 Claude가 자신을 앞질렀다고 했습니다. 그는 고차 군의 보형 형식을 자신이 잘 다루지 못한다고 밝혔습니다. 일지 가운데 Claude가 전문가인 부분은 Claude의 요약을 옮겨 적었으며 틀린 곳이 있을 수 있다고도 썼습니다<sup class="fn"><a id="cite-2j" href="#ref-2">[2]</a></sup>.</p>
-<p>타오의 첫인상도 이 기록과 맞습니다. 그는 이 전략이 랭글랜즈 프로그램과 산술기하학의 성과를 모두 끌어다 쓰는 듯하다고 썼습니다<sup class="fn"><a id="cite-7b" href="#ref-7">[7]</a></sup>. 알푀게는 정수론 전체의 수학이 한 논증에 모였다고 적었습니다<sup class="fn"><a id="cite-2k" href="#ref-2">[2]</a></sup>.</p>
-<p>근거는 아직 당사자의 기록 하나입니다. 수학자들이 증명을 읽어 내면 어느 생각이 누구에게서 나왔는지가 더 분명해집니다.</p>
-
-<!-- 7. 필자 한마디 -->
+<h2>알푀게도 다 익히지 못한 수학이 들어 있다</h2>
+<p>알푀게 자신도 증명 주변의 수학을 다 익히지 못했다고 밝혔습니다. 노트에 따르면 출발점은 함수체라는 다른 대상에서 리만 가설에 해당하는 정리를 증명하는 스테파노프의 논증입니다. 이 논증은 '중복도'라는 성질을 쓰지만 알푀게는 정수에서는 그것을 찾기 어렵다고 적었습니다. 그래서 알푀게와 Claude는 보형 형식 쪽의 도구인 세타 올림(theta lift)을 사슬로 이어 중복도를 흉내 내는 길을 택했습니다<sup class="fn"><a id="cite-4c" href="#ref-4">[4]</a></sup>.</p>
+<p>알푀게는 서로 다른 두 생각을 합치는 방향을 자신이 잡았고, 그 뒤로는 Claude가 자신을 앞질렀다고 적었습니다. 그는 고차 군의 보형 형식을 잘 다루지 못한다고 밝혔고, 작업 일지에서 Claude가 전문가인 부분은 Claude의 요약을 옮겨 적었으며 틀린 곳이 있을 수 있다고도 했습니다<sup class="fn"><a id="cite-4d" href="#ref-4">[4]</a></sup>. 다만 이 역할 분담의 근거는 아직 당사자의 기록 하나입니다.</p>
+<h2>수학자들이 증명을 읽는 일은 이제 시작이다</h2>
+<p>테런스 타오는 발표 당일 블로그에, 초기 분석으로는 이 전략이 랭글랜즈 프로그램과 산술기하학의 최신 성과를 모두 쓰는 듯하다고 적었습니다. 그는 수학계가 증명을 소화하는 데 시간이 걸릴 것이라고도 했습니다<sup class="fn"><a id="cite-6" href="#ref-6">[6]</a></sup>. 알푀게는 논증을 이해하고 단순화해서 제대로 된 글로 쓰겠다고 약속했습니다<sup class="fn"><a id="cite-4e" href="#ref-4">[4]</a></sup>.</p>
+<p>클레이 수학연구소의 상금도 바로 나오지 않습니다. 규정에 따르면 풀이가 자격을 갖춘 학술지에 실리고, 그 뒤 2년이 지나고, 세계 수학계가 널리 받아들여야 합니다<sup class="fn"><a id="cite-7" href="#ref-7">[7]</a></sup>. 11월 23일 기준으로 학술지 심사는 시작되지 않았습니다.</p>
 <section class="expert-note">
   <h2>필자 한마디</h2>
   <blockquote>
@@ -235,34 +120,21 @@
   </blockquote>
 </section>
 
-<!-- 8. 정리 -->
-<hr>
-<p>2026년 11월 20일 레벤트 알푀게는 Claude와 함께 찾은 리만 가설의 증명을 Lean 코드 1,700만 줄로 공개했습니다. Lean FRO와 Mathlib Initiative는 하루 뒤 명제와 증명이 옳다고 인증했습니다. 사람이 읽을 글은 25만 쪽을 넘어 공개하지 않았고, 수학자들은 증명의 생각을 이제 읽기 시작했습니다. 클레이 연구소의 상금 절차는 게재와 2년의 기다림을 요구합니다. 한국어는 이 가설이 다루는 素數를 小數와 같은 한글로 적습니다.</p>
-
-<!-- 꼬리 -->
 <p class="disclaimer">이 글은 2026년 11월 23일까지 공개된 자료를 바탕으로 썼습니다. 증명의 수학 내용은 필자가 검토하지 못했고, 본문은 알푀게의 노트와 검증 기록, 수학자들의 공개 발언을 옮겼습니다.</p>
 
 <section class="refs">
   <h3>참고문헌</h3>
   <ol>
     <li id="ref-1">Lean FRO · Mathlib Initiative. 리만 가설 증명에 관한 공동 성명, 2026-11-21. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">링크</a> <a class="back" href="#cite-1">↩</a></li>
-    <li id="ref-2">Levent Alpöge. 리만 가설 증명 공개 노트(4쪽), 2026-11-20. <a href="https://alpo.ge/remark.pdf">링크</a> <a class="back" href="#cite-2">↩</a></li>
-    <li id="ref-3">Clay Mathematics Institute. Riemann Hypothesis(밀레니엄 문제 소개), 2026-11-24 확인. <a href="https://www.claymath.org/millennium/riemann-hypothesis/">링크</a> <a class="back" href="#cite-3">↩</a></li>
-    <li id="ref-4">Association for Human Mathematics. AHM Statement on the Announced Proof of the Riemann Hypothesis, 2026-11-20. <a href="https://www.ahmath.org/statements">링크</a> <a class="back" href="#cite-4">↩</a></li>
+    <li id="ref-2">Clay Mathematics Institute. Riemann Hypothesis(밀레니엄 문제 소개), 2026-11-24 확인. <a href="https://www.claymath.org/millennium/riemann-hypothesis/">링크</a> <a class="back" href="#cite-2">↩</a></li>
+    <li id="ref-3">Association for Human Mathematics. AHM Statement on the Announced Proof of the Riemann Hypothesis, 2026-11-20. <a href="https://www.ahmath.org/statements">링크</a> <a class="back" href="#cite-3">↩</a></li>
+    <li id="ref-4">Levent Alpöge. 리만 가설 증명 공개 노트(4쪽), 2026-11-20. <a href="https://alpo.ge/remark.pdf">링크</a> <a class="back" href="#cite-4">↩</a></li>
     <li id="ref-5">Andrew Sutherland(MIT). 일반화 리만 가설 Lean 증명 검증 기록, 2026-11-23 14:35 UTC 갱신본. <a href="https://math.mit.edu/~drew/grh/">링크</a> <a class="back" href="#cite-5">↩</a></li>
-    <li id="ref-6">Clay Mathematics Institute. Rules for the Millennium Prize Problems(2018-09-26 개정). <a href="https://www.claymath.org/millennium-problems/rules/">링크</a> <a class="back" href="#cite-6">↩</a></li>
-    <li id="ref-7">Terence Tao. Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis, 2026-11-20. <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">링크</a> <a class="back" href="#cite-7">↩</a></li>
-    <li id="ref-8">최혜원(국립국어연구원). 표준발음 — 小數 [소:수]와 素數 [소쑤]. 국립국어원 누리집 자료(주소에 1999년 5월 표기). <a href="https://www.korean.go.kr/nkview/nknews/199905/10_2.htm">링크</a> <a class="back" href="#cite-8">↩</a></li>
-    <li id="ref-9">일본어 위키백과. 素数(읽기와 1881년 번역어 결정). <a href="https://ja.wikipedia.org/wiki/%E7%B4%A0%E6%95%B0">링크</a> <a class="back" href="#cite-9">↩</a></li>
-    <li id="ref-10">일본어 위키백과. 小数(읽기). <a href="https://ja.wikipedia.org/wiki/%E5%B0%8F%E6%95%B0">링크</a> <a class="back" href="#cite-10">↩</a></li>
-    <li id="ref-11">중국어 위키백과. 质数(質數, 다른 이름 素数). <a href="https://zh.wikipedia.org/wiki/%E8%B4%A8%E6%95%B0">링크</a> <a class="back" href="#cite-11">↩</a></li>
-    <li id="ref-12">Chris Caldwell. Why are prime numbers called prime? PrimePages FAQ. <a href="https://t5k.org/notes/faq/WhyCalledPrimes.html">링크</a> <a class="back" href="#cite-12">↩</a></li>
-    <li id="ref-13">Panu Raatikainen. Gödel Numbering(「Gödel's Incompleteness Theorems」 보충 항목). Stanford Encyclopedia of Philosophy. <a href="https://plato.stanford.edu/entries/goedel-incompleteness/sup1.html">링크</a> <a class="back" href="#cite-13">↩</a></li>
-    <li id="ref-14">영어 위키백과. RSA cryptosystem. <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem">링크</a> <a class="back" href="#cite-14">↩</a></li>
-    <li id="ref-15">영어 위키백과. Proof of the Euler product formula for the Riemann zeta function(오일러의 1737년 논문 Variae observationes circa series infinitas). <a href="https://en.wikipedia.org/wiki/Proof_of_the_Euler_product_formula_for_the_Riemann_zeta_function">링크</a> <a class="back" href="#cite-15">↩</a></li>
-    <li id="ref-16">Dan Rockmore · Laurie Snell. Chance in the Primes — Part III. Chance News(다트머스대). <a href="https://chance.dartmouth.edu/chance_news/recent_news/primes_part3/part3.html">링크</a> <a class="back" href="#cite-16">↩</a></li>
+    <li id="ref-6">Terence Tao. Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis, 2026-11-20. <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">링크</a> <a class="back" href="#cite-6">↩</a></li>
+    <li id="ref-7">Clay Mathematics Institute. Rules for the Millennium Prize Problems(2018-09-26 개정). <a href="https://www.claymath.org/millennium-problems/rules/">링크</a> <a class="back" href="#cite-7">↩</a></li>
   </ol>
 </section>
+
 </article>
 </body>
 </html>
