@@ -118,6 +118,17 @@ describe('page head', () => {
       expect(parse(readFileSync(f, 'utf8')).querySelector('meta[name="robots"]')?.getAttribute('content'), f).toBe('noindex, nofollow')
     }
   })
+  it('names each page’s own address as canonical, and leaves the 404 page without one', () => {
+    const canon = (rel: string) => parse(html(rel)).querySelector('link[rel="canonical"]')?.getAttribute('href')
+    const ogUrl = (rel: string) => parse(html(rel)).querySelector('meta[property="og:url"]')?.getAttribute('content')
+    expect(canon('index.html')).toBe(`http://localhost:4321${BASE}`)
+    expect(canon('posts/sample-econ/index.html')).toBe(`http://localhost:4321${BASE}posts/sample-econ/`)
+    expect(ogUrl('posts/sample-econ/index.html')).toBe(`http://localhost:4321${BASE}posts/sample-econ/`)
+    expect(canon('404.html')).toBeUndefined()
+    for (const f of pages().filter((p) => !p.endsWith('404.html'))) {
+      expect(parse(readFileSync(f, 'utf8')).querySelectorAll('link[rel="canonical"]').length, f).toBe(1)
+    }
+  })
   it('loads the variable sans face on every page, and no longer the static one', () => {
     expect(pages().length).toBeGreaterThan(5)
     for (const f of pages()) {
