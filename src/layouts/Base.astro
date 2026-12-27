@@ -36,7 +36,7 @@ const analyticsOn = import.meta.env.PROD && SITE.cfAnalyticsToken !== ''
   {/* 공개 빌드에만 건다. 개발 서버와 편집 모드는 인라인 스크립트로 돈다 */}
   {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={buildCsp(giscusOn, analyticsOn)} />}
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#212029">
+  <meta name="theme-color" content="#151F5C">
   <meta name="color-scheme" content="only light">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>

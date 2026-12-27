@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { buildTest } from './build-env'
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'node-html-parser'
 import postcss from 'postcss'
@@ -140,7 +140,7 @@ describe('page head', () => {
   it('paints the browser frame night, stays light-only and fills the notch area', () => {
     for (const f of pages()) {
       const root = parse(readFileSync(f, 'utf8'))
-      expect(root.querySelector('meta[name="theme-color"]')?.getAttribute('content'), f).toBe('#212029')
+      expect(root.querySelector('meta[name="theme-color"]')?.getAttribute('content'), f).toBe('#151F5C')
       expect(root.querySelector('meta[name="color-scheme"]')?.getAttribute('content'), f).toBe('only light')
       expect(root.querySelector('meta[name="viewport"]')?.getAttribute('content'), f).toMatch(/(^|,\s*)viewport-fit=cover(\s*,|$)/)
     }
@@ -152,7 +152,7 @@ describe('page head', () => {
       expect(icon?.getAttribute('href'), f).toBe(`${BASE}favicon.svg`)
     }
     const svg = readFileSync(join(OUT, 'favicon.svg'), 'utf8')
-    expect(svg).toContain('#212029')
+    expect(svg).toContain('#151F5C')
     expect(svg).toContain('#F8E8B0')
   })
   it('puts the post body and its diagrams back on the site sans stack', () => {
@@ -370,8 +370,20 @@ describe('site frame', () => {
     const css = siteCss()
     expect(css).toMatch(/\.s-hero\{padding-bottom:calc\(262px\s*\*\s*var\(--glow\)\)\}/)
     expect(css).toMatch(/\.s-sky-stars\{[^}]*height:calc\(100% - 180px\s*\*\s*var\(--glow\)\)/)
-    expect(css).toMatch(/@supports \(background:linear-gradient\(in oklab,\s*red,\s*blue\)\)/)
+    // 12/27: 경계 그러데이션을 없앴다 — 머리와 꼬리말은 남색 한 면이다(여백 치수는 그대로)
+    expect(css).toMatch(/\.s-sky\{[^}]*background:var\(--night\)\}/)
+    expect(css).toMatch(/\.footer\{[^}]*background:var\(--night\)\}/)
+    expect(css).not.toMatch(/\.(s-sky|footer)\{[^}]*gradient/)
+    expect(css).not.toContain('in oklab')
     expect(css).toMatch(/@media\s*\(max-width:760px\)\{[^{}]*:root\{--glow:\.46\}/)
+  })
+  it('sets only the biggest title of a page and the site name in the display face', () => {
+    const css = siteCss()
+    expect(css).toMatch(/@font-face\{[^}]*font-family:['"]?Gmarket Sans['"]?[^}]*font-display:swap/)
+    expect(files.some((f) => /\/_astro\/GmarketSansBold[^/]*\.woff2$/.test(f))).toBe(true)
+    expect(css).toMatch(/h1\.s-serif,\.s-hero \.page-head h1,\.masthead \.name,\.footer \.name\{font-family:var\(--display\)/)
+    expect(css).toMatch(/\.row \.t\{[^}]*font-family:var\(--serif\)/)
+    expect(css).toMatch(/\.s-post \.post-body h2\{font-family:var\(--serif\)/)
   })
   it('places the moon in CSS and keeps a long inner-page title out from under it on phones', () => {
     const src = readFileSync('src/styles/site.css', 'utf8')
@@ -705,7 +717,7 @@ describe('front page', () => {
     expect(of('.cell .sum')).toMatch(/-webkit-line-clamp:2/)
   })
   it('lights the sphere for the night ground', () => {
-    expect(of('.s-orb-canvas')).toMatch(/background:radial-gradient\(closest-side,rgba\(200,192,244,\.2\d?\),rgba\(200,192,244,\.07\)62%,transparent74%\)/)
+    expect(of('.s-orb-canvas')).toMatch(/background:radial-gradient\(closest-side,rgba\(191,230,242,\.2\d?\),rgba\(191,230,242,\.07\)62%,transparent74%\)/)
     const src = readFileSync('src/scripts/orb.ts', 'utf8')
     expect(src).toContain("'--s-orb-dot'")
     expect(src).toContain("'--s-orb-word'")

@@ -61,7 +61,7 @@ if (cv) {
   { const p = puff.getContext('2d')!
     const hex = getComputedStyle(document.documentElement).getPropertyValue('--lav').trim()
     const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex)
-    const rgb = m ? m.slice(1).map((v) => parseInt(v, 16)).join(',') : '217,211,247'
+    const rgb = m ? m.slice(1).map((v) => parseInt(v, 16)).join(',') : '191,230,242'
     const g = p.createRadialGradient(128, 128, 0, 128, 128, 128)
     g.addColorStop(0, `rgba(${rgb},.5)`); g.addColorStop(1, `rgba(${rgb},0)`)
     p.fillStyle = g; p.fillRect(0, 0, 256, 256) }
@@ -261,7 +261,7 @@ if (cv) {
     const nc = Math.cos(near.ang), ns = Math.sin(near.ang)
     const nx = pole.cx + mx * near.px, ny = pole.cy + my * near.px
     const P = near.stars.map((s): [number, number] => [nx + s.x * nc - s.y * ns, ny + s.x * ns + s.y * nc])
-    ctx.strokeStyle = 'rgba(217,211,247,.26)'; ctx.lineWidth = 0.8
+    ctx.strokeStyle = 'rgba(191,230,242,.26)'; ctx.lineWidth = 0.8
     for (const g of constel) {
       // 머리띠나 화면 가장자리에 걸치는 별자리는 선을 긋지 않는다
       if (skipConstellation(g.map((i) => P[i]), w, mastLine)) continue

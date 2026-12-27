@@ -1,29 +1,33 @@
 /* 색은 이 파일에만 정의한다. site.css·post.css의 선언 값에 6자리 hex를 쓰지 않는다 */
 :root {
   color-scheme:only light;
-  /* 무채색 — 면은 따뜻하게(종이), 글자·도형은 보랏빛(밤) */
-  --night:#212029;            /* 하늘 꼭대기 · 꼬리말 바닥 · 브라우저 틀 */
-  --ink:#33313F; --sub:#5C5969; --sub-2:#6E6B7B; --line:#E4E0DA; --line-strong:#8C877F;
-  --paper:#FFFFFF; --card:#FBF9F6;
+  /* 무채색 — 디자인1: 남색 면, 밝은 바탕, 청록과 다홍 */
+  --night:#151F5C;            /* 하늘 꼭대기 · 꼬리말 바닥 · 브라우저 틀 */
+  --ink:#141A33; --sub:#4A5270; --sub-2:#4A5270; --line:#C9D0E3; --line-strong:#4A5270;
+  --paper:#F5F7FB; --card:#FFFFFF;
   /* 글 템플릿이 .post-body에서 --sub를 옛 값으로 덮어쓴다 — 본문에서 되돌릴 때 이 별칭을 참조한다(값이 아니라 참조) */
   --s-sub:var(--sub);
-  /* 분야 6색 — 면(파스텔) / 선·도형(-d, 글자에 쓰지 않는다) / 종이 위 글자(-ink) */
-  --lav:#D9D3F7;    --lav-d:#7466C2;    --lav-ink:#5F50A9;
-  --mint:#CDEBDD;   --mint-d:#3F8F6E;   --mint-ink:#1D7253;
-  --peach:#FBD9C6;  --peach-d:#C06A45;  --peach-ink:#9D4B25;
-  --sky:#CFE3F6;    --sky-d:#3E7DB0;    --sky-ink:#28689A;
-  --butter:#F8E8B0; --butter-d:#A9861F; --butter-ink:#846200;
-  --rose:#F6CCD8;   --rose-d:#B24E6E;   --rose-ink:#9C3A5C;
-  --butter-tint:#FFF8E0;
+  /* 글 본문용 별칭 — 글의 <style>이 .post-body에 같은 이름을 다시 선언하므로 post.css가 이 값으로 덮는다 */
+  --s-ink:var(--ink); --s-line:var(--line); --s-paper:var(--paper); --s-card:var(--card); --s-lav:var(--lav); --s-lav-d:var(--lav-d); --s-mint:var(--mint); --s-mint-d:var(--mint-d); --s-peach:var(--peach); --s-peach-d:var(--peach-d); --s-sky:var(--sky); --s-sky-d:var(--sky-d); --s-butter:var(--butter); --s-butter-d:var(--butter-d); --s-rose:var(--rose); --s-rose-d:var(--rose-d);
+  --s-key-bg:color-mix(in srgb,var(--mint) 42%,var(--paper)); --s-caution-bg:color-mix(in srgb,var(--peach) 38%,var(--paper)); --s-quote-bg:color-mix(in srgb,var(--sky) 40%,var(--paper));
+  /* 분야 6색 — 면(옅은 색) / 선·도형(-d, 글자에 쓰지 않는다) / 종이 위 글자(-ink) */
+  --lav:#DCE3F5;    --lav-d:#151F5C;    --lav-ink:#151F5C;
+  --mint:#BFE6F2;   --mint-d:#1C93B8;   --mint-ink:#0B5A75;
+  --peach:#FBD5CE;  --peach-d:#E8432E;  --peach-ink:#B02A18;
+  --sky:#D6EEF6;    --sky-d:#0F6F8F;    --sky-ink:#0B5A75;
+  --butter:#E6EAF5; --butter-d:#5A6AB0; --butter-ink:#3D4A8F;
+  --rose:#E1E6F4;   --rose-d:#4A5270;   --rose-ink:#3A4160;
+  --butter-tint:#E6EAF5;
   /* 밤 위의 글자 3단 */
-  --on-night:#FFFFFF; --on-night-2:#D9D3F7; --on-night-3:#B9B4D0;
+  --on-night:#FFFFFF; --on-night-2:#BFE6F2; --on-night-3:#9FC4D6;
   /* 밤 위의 지식 구체 */
-  --s-orb-dot:#DCD6FF; --s-orb-word:#FFFFFF;
+  --s-orb-dot:#BFE6F2; --s-orb-word:#FFFFFF;
   /* 지평선과 강조 — 분야·글 페이지는 body에서 그 분야 색으로 바꾼다 */
   --s-dawn:var(--peach); --s-accent:var(--lav-d); --s-accent-ink:var(--lav-ink); --s-accent-tint:var(--lav);
   --glow:.64;                 /* 새벽 띠의 배율(1 = 360px) */
   /* 글꼴 */
   --serif:'Noto Serif KR', Georgia, serif;
+  --display:'Gmarket Sans','Pretendard Variable',sans-serif;   /* 화면마다 가장 큰 제목 하나와 사이트 이름에만 쓴다 */
   --sans:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
   /* 크기 9단 */
   --t-12:12px; --t-13:13px; --t-14:14px; --t-16:16px; --t-18:18px; --t-21:21px; --t-24:24px; --t-36:36px; --t-46:46px;

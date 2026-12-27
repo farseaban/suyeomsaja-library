@@ -25,37 +25,37 @@ const t = rootTokens('src/styles/tokens.css')
 
 describe('design tokens', () => {
   it('adds the night colour and keeps the paper palette', () => {
-    expect(t.get('--night')).toBe('#212029')
-    expect(t.get('--ink')).toBe('#33313F')
-    expect(t.get('--line')).toBe('#E4E0DA')
-    expect(t.get('--line-strong')).toBe('#8C877F')
-    expect(t.get('--paper')).toBe('#FFFFFF')
-    expect(t.get('--card')).toBe('#FBF9F6')
-    expect(t.get('--butter-tint')).toBe('#FFF8E0')
+    expect(t.get('--night')).toBe('#151F5C')
+    expect(t.get('--ink')).toBe('#141A33')
+    expect(t.get('--line')).toBe('#C9D0E3')
+    expect(t.get('--line-strong')).toBe('#4A5270')
+    expect(t.get('--paper')).toBe('#F5F7FB')
+    expect(t.get('--card')).toBe('#FFFFFF')
+    expect(t.get('--butter-tint')).toBe('#E6EAF5')
   })
   it('darkens the secondary text and aliases it for the post body', () => {
-    expect(t.get('--sub')).toBe('#5C5969')
-    expect(t.get('--sub-2')).toBe('#6E6B7B')
+    expect(t.get('--sub')).toBe('#4A5270')
+    expect(t.get('--sub-2')).toBe('#4A5270')
     // 값이 아니라 참조여야 한다 — hex를 두 번 적지 않는다
     expect(t.get('--s-sub')).toBe('var(--sub)')
   })
   it('keeps the six pastel faces and their line colours as they were', () => {
-    const face = { lav: '#D9D3F7', mint: '#CDEBDD', peach: '#FBD9C6', sky: '#CFE3F6', butter: '#F8E8B0', rose: '#F6CCD8' }
-    const line = { lav: '#7466C2', mint: '#3F8F6E', peach: '#C06A45', sky: '#3E7DB0', butter: '#A9861F', rose: '#B24E6E' }
+    const face = { lav: '#DCE3F5', mint: '#BFE6F2', peach: '#FBD5CE', sky: '#D6EEF6', butter: '#E6EAF5', rose: '#E1E6F4' }
+    const line = { lav: '#151F5C', mint: '#1C93B8', peach: '#E8432E', sky: '#0F6F8F', butter: '#5A6AB0', rose: '#4A5270' }
     for (const [k, v] of Object.entries(face)) expect(t.get(`--${k}`), k).toBe(v)
     for (const [k, v] of Object.entries(line)) expect(t.get(`--${k}-d`), k).toBe(v)
   })
   it('gives every field colour an ink for text on paper', () => {
-    const ink = { lav: '#5F50A9', mint: '#1D7253', peach: '#9D4B25', sky: '#28689A', butter: '#846200', rose: '#9C3A5C' }
+    const ink = { lav: '#151F5C', mint: '#0B5A75', peach: '#B02A18', sky: '#0B5A75', butter: '#3D4A8F', rose: '#3A4160' }
     for (const [k, v] of Object.entries(ink)) expect(t.get(`--${k}-ink`), k).toBe(v)
   })
   it('has three steps of text on night', () => {
     expect(t.get('--on-night')).toBe('#FFFFFF')
-    expect(t.get('--on-night-2')).toBe('#D9D3F7')
-    expect(t.get('--on-night-3')).toBe('#B9B4D0')
+    expect(t.get('--on-night-2')).toBe('#BFE6F2')
+    expect(t.get('--on-night-3')).toBe('#9FC4D6')
   })
   it('names the sphere colours for the night ground', () => {
-    expect(t.get('--s-orb-dot')).toBe('#DCD6FF')
+    expect(t.get('--s-orb-dot')).toBe('#BFE6F2')
     expect(t.get('--s-orb-word')).toBe('#FFFFFF')
   })
   it('sets the dawn and accent defaults, and the glow scale', () => {
@@ -77,6 +77,8 @@ describe('design tokens', () => {
   it('leads the sans stack with the variable face and keeps the serif', () => {
     expect(t.get('--sans')).toMatch(/^'Pretendard Variable'\s*,\s*'Pretendard'\s*,/)
     expect(t.get('--serif')).toBe("'Noto Serif KR', Georgia, serif")
+    // 12/27: 화면마다 가장 큰 제목과 사이트 이름만 쓰는 제목 글꼴
+    expect(t.get('--display')).toBe("'Gmarket Sans','Pretendard Variable',sans-serif")
   })
   it('does not carry over the unused mock tokens', () => {
     for (const k of ['--peach-tint', '--sky-tint', '--mist', '--mist-d', '--card-2']) expect(t.has(k), k).toBe(false)
