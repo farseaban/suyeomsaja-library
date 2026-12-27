@@ -27,7 +27,7 @@
   --glow:.64;                 /* 새벽 띠의 배율(1 = 360px) */
   /* 글꼴 */
   --serif:'Noto Serif KR', Georgia, serif;
-  --display:'Gmarket Sans','Pretendard Variable',sans-serif;   /* 화면마다 가장 큰 제목 하나와 사이트 이름에만 쓴다 */
+  --display:'Paperlogy','Pretendard Variable',sans-serif;   /* 화면마다 가장 큰 제목 하나와 사이트 이름에만 쓴다 */
   --sans:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
   /* 크기 9단 */
   --t-12:12px; --t-13:13px; --t-14:14px; --t-16:16px; --t-18:18px; --t-21:21px; --t-24:24px; --t-36:36px; --t-46:46px;

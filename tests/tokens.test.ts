@@ -78,7 +78,7 @@ describe('design tokens', () => {
     expect(t.get('--sans')).toMatch(/^'Pretendard Variable'\s*,\s*'Pretendard'\s*,/)
     expect(t.get('--serif')).toBe("'Noto Serif KR', Georgia, serif")
     // 12/27: 화면마다 가장 큰 제목과 사이트 이름만 쓰는 제목 글꼴
-    expect(t.get('--display')).toBe("'Gmarket Sans','Pretendard Variable',sans-serif")
+    expect(t.get('--display')).toBe("'Paperlogy','Pretendard Variable',sans-serif")
   })
   it('does not carry over the unused mock tokens', () => {
     for (const k of ['--peach-tint', '--sky-tint', '--mist', '--mist-d', '--card-2']) expect(t.has(k), k).toBe(false)

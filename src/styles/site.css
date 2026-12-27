@@ -11,10 +11,10 @@ a{color:inherit;-webkit-tap-highlight-color:color-mix(in srgb,var(--lav) 45%,tra
 /* 761px 이상도 안전 영역을 따른다 — 눕힌 노치 휴대폰(844·932px)에서 틀이 노치 밑에 서지 않게 */
 @media (min-width:761px){ .wrap{max-width:1104px;padding-inline:max(32px,env(safe-area-inset-left)) max(32px,env(safe-area-inset-right))} }
 .s-serif{font-family:var(--serif);letter-spacing:-.015em}
-/* 제목 글꼴(12/27): 카드뉴스·쇼츠와 같은 G마켓 산스. 목록 제목과 본문 소제목은 명조 그대로 */
-/* G마켓 산스 Bold — 자주 쓰는 한글 2350자와 영문·숫자만 담은 woff2(글자 목록은 GmarketSansBold.chars.txt). 제목에 목록 밖 글자가 생기면 테스트가 알린다.
-   다시 만들기: pyftsubset <같은 폴더의 원본> --text-file=GmarketSansBold.chars.txt --flavor=woff2 --layout-features='*' (fonttools·brotli 필요) */
-@font-face{font-family:'Gmarket Sans';src:url(../assets/fonts/GmarketSansBold.woff2) format('woff2');font-weight:700;font-display:swap}
+/* 제목 글꼴(12/27): 페이퍼로지 Bold(OFL 1.1, 피티앤). 목록 제목과 본문 소제목은 명조 그대로 */
+/* 페이퍼로지 Bold — 자주 쓰는 한글 2350자와 영문·숫자만 담은 woff2(글자 목록은 PaperlogyBold.chars.txt). 제목에 목록 밖 글자가 생기면 테스트가 알린다.
+   다시 만들기: pyftsubset <같은 폴더의 원본> --text-file=PaperlogyBold.chars.txt --flavor=woff2 --layout-features='*' (fonttools·brotli 필요) */
+@font-face{font-family:'Paperlogy';src:url(../assets/fonts/PaperlogyBold.woff2) format('woff2');font-weight:700;font-display:swap}
 h1.s-serif,.s-hero .page-head h1,.masthead .name,.footer .name{font-family:var(--display);letter-spacing:-.03em}
 h1.s-serif .s-tc{font-family:var(--sans);letter-spacing:-.01em}   /* 줄표 뒤 부제는 본문 글꼴 */
 .s-label{font-size:var(--t-12);font-weight:700;letter-spacing:.06em;line-height:1.5}

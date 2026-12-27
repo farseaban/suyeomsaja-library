@@ -379,8 +379,8 @@ describe('site frame', () => {
   })
   it('sets only the biggest title of a page and the site name in the display face', () => {
     const css = siteCss()
-    expect(css).toMatch(/@font-face\{[^}]*font-family:['"]?Gmarket Sans['"]?[^}]*font-display:swap/)
-    expect(files.some((f) => /\/_astro\/GmarketSansBold[^/]*\.woff2$/.test(f))).toBe(true)
+    expect(css).toMatch(/@font-face\{[^}]*font-family:['"]?Paperlogy['"]?[^}]*font-display:swap/)
+    expect(files.some((f) => /\/_astro\/PaperlogyBold[^/]*\.woff2$/.test(f))).toBe(true)
     expect(css).toMatch(/h1\.s-serif,\.s-hero \.page-head h1,\.masthead \.name,\.footer \.name\{font-family:var\(--display\)/)
     expect(css).toMatch(/\.row \.t\{[^}]*font-family:var\(--serif\)/)
     expect(css).toMatch(/\.s-post \.post-body h2\{font-family:var\(--serif\)/)

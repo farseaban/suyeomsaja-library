@@ -57,8 +57,8 @@ describe('design1 share card', () => {
     expect(card).not.toContain('Noto Serif')
     expect(card).not.toContain('217,211,247')
     expect(card).toMatch(/\.card\{[^}]*background:var\(--night\)/)
-    expect(card).toContain("src:url(../../src/assets/fonts/GmarketSansBold.otf)")
-    for (const c of ['name', 'title', 'site']) expect(card, c).toMatch(new RegExp(`\\.${c}\\{font:700 [^}]*'Gmarket Sans'`))
+    expect(card).toContain("src:url(../../src/assets/fonts/PaperlogyBold.woff2)")
+    for (const c of ['name', 'title', 'site']) expect(card, c).toMatch(new RegExp(`\\.${c}\\{font:700 [^}]*'Paperlogy'`))
   })
 })
 
@@ -84,9 +84,9 @@ describe('design1 review fixes', () => {
     expect(postCss).toMatch(/\.refs li:target\{background:color-mix\(in srgb,var\(--mint\)/)
   })
   it('ships the title face as a small woff2 that covers every title', () => {
-    expect(site).toContain('GmarketSansBold.woff2')
-    expect(site).not.toContain('GmarketSansBold.otf')
-    const chars = new Set(readFileSync('src/assets/fonts/GmarketSansBold.chars.txt', 'utf8'))
+    expect(site).toContain('PaperlogyBold.woff2')
+    expect(site).not.toContain('PaperlogyBold.otf')
+    const chars = new Set(readFileSync('src/assets/fonts/PaperlogyBold.chars.txt', 'utf8'))
     const missing = new Set<string>()
     for (const p of posts) {
       const title = (readFileSync(p, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '')
