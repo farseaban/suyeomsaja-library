@@ -9,6 +9,8 @@ export const SITE = {
   naverVerification: 'fb9c09fb2debaad2964ac9032934e0eb71ba1be6',
   // Cloudflare Web Analytics 토큰(사용자 11/10). 비밀 값이 아니다 — 페이지 소스에 그대로 실린다. 비우면 분석을 싣지 않는다
   cfAnalyticsToken: '2d755f4d0a7e4ea8baff493991386cac',
+  // 유튜브 채널 주소. 비우면 꼬리말에 링크를 싣지 않는다
+  youtube: '',
 }
 
 export const PALETTE = ['lav', 'mint', 'peach', 'sky', 'butter', 'rose'] as const

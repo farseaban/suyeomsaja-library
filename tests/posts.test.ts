@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { loadPosts, pickFeatured, activeCategories, seriesNames, neighbors, minutesLabel } from '../src/lib/posts'
+import { loadPosts, pickFeatured, activeCategories, seriesNames, neighbors } from '../src/lib/posts'
 import { CATEGORIES, PALETTE } from '../src/config/site'
 
 const posts = loadPosts('tests/fixtures/posts')
@@ -95,14 +95,6 @@ describe('seriesLabel', () => {
   })
 })
 
-describe('minutesLabel', () => {
-  it('words the reading time, and says nothing when there is none', () => {
-    expect(minutesLabel(7)).toBe('약 7분')
-    expect(minutesLabel(12)).toBe('약 12분')
-    expect(minutesLabel(null)).toBeNull()
-    expect(minutesLabel(0)).toBeNull()
-  })
-})
 
 describe('post date on the page', () => {
   // 날짜는 meta.json 한 곳에서 정한다. 글 머리의 메타 줄에 적힌 날짜가 다르면 meta.json 쪽으로 맞춰 보인다

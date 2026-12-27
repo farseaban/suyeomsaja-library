@@ -10,6 +10,7 @@ import { url } from '../lib/url'
   <div>
     <p class="s-author-name s-serif"><a href={url('about')}>{SITE.author}</a></p>
     <p class="s-author-bio">{SITE.bio}</p>
+    {SITE.youtube && <p class="s-author-links"><a href={SITE.youtube} rel="me noopener" target="_blank">유튜브 채널</a></p>}
     <p class="s-author-credit s-muted">{SITE.artCredit}</p>
   </div>
 </aside></div>

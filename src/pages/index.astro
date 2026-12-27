@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import { loadPosts, minutesLabel, pickFeatured } from '../lib/posts'
+import { loadPosts, pickFeatured } from '../lib/posts'
 import { url } from '../lib/url'
 import Chip from '../components/Chip.astro'
 import Title from '../components/Title.astro'
@@ -13,7 +13,6 @@ const posts = loadPosts()
 const lead = pickFeatured(posts)
 const rest = posts.filter((p) => p !== lead).slice(0, 6)
 const when = (d: string) => d.replaceAll('-', '.')
-const leadMin = lead ? minutesLabel(lead.minutes) : null
 ---
 <Base bodyClass="p-front" skyDrag heroPlain={!lead}>
   <div class="wrap" slot="hero">
@@ -24,7 +23,7 @@ const leadMin = lead ? minutesLabel(lead.minutes) : null
           <p class="s-eyebrow"><Chip name={lead.category} slug={lead.categorySlug} color={lead.color} />{' '}<span class="s-label">새 글</span></p>
           <h1 class="s-serif" style={`view-transition-name:t-${lead.slug}`}><a href={url(`posts/${lead.slug}`)}><Title title={lead.title} /></a></h1>
           <p class="sum">{lead.description}</p>
-          <p class="when">{when(lead.date)}{leadMin && ` · ${leadMin}`}</p>
+          <p class="when">{when(lead.date)}</p>
         </div>
         <LeadScene />
       </section>
@@ -36,10 +35,9 @@ const leadMin = lead ? minutesLabel(lead.minutes) : null
         <SecHead title="최근 글" more={{ href: url('all'), text: '모든 글 보기 →' }} />
         <div class="grid">
           {rest.map((p) => {
-            const min = minutesLabel(p.minutes)
             return (
               <article class="cell">
-                <p class={`s-band s-cat-${p.color}`}><a class="s-band-cat" href={url(`category/${p.categorySlug}`)}>{p.category}</a>{min && <Fragment>{' '}<span class="s-band-min">{min}</span></Fragment>}</p>
+                <p class={`s-band s-cat-${p.color}`}><a class="s-band-cat" href={url(`category/${p.categorySlug}`)}>{p.category}</a></p>
                 <h3 class="s-serif" style={`view-transition-name:t-${p.slug}`}><a href={url(`posts/${p.slug}`)}><Title title={splitTitle(p.title).q} /></a></h3>
                 <p class="sum">{p.description}</p>
               </article>

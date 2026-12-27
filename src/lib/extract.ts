@@ -4,7 +4,6 @@ export type ExtractedPost = {
   title: string
   description: string
   kicker: string | null
-  minutes: number | null
   metaLine: string | null
   articleHtml: string
   css: string
@@ -32,15 +31,15 @@ export function extractPost(html: string): ExtractedPost {
 
   const kicker = article.querySelector('.kicker')
   const meta = article.querySelector('.meta')
-  const minutes = meta?.textContent.match(/약\s*(\d+)\s*분/)
+  // 읽는 시간은 싣지 않는다(사용자 12/27) — 옛 글의 메타 줄에 남아 있어도 걸러 낸다
+  const metaLine = meta ? clean(meta.textContent).replace(/\s*·?\s*약\s*\d+\s*분(\s*분량)?/, '').replace(/^\s*·\s*/, '') : ''
 
   return {
     title: clean(h1.textContent),
     description,
     kicker: kicker ? clean(kicker.textContent) : null,
-    minutes: minutes ? Number(minutes[1]) : null,
-    // 글머리의 메타 줄(날짜 · 읽기 시간 · 글쓴이) — 공개 글 페이지가 밤 구역에 그대로 적는다
-    metaLine: meta ? clean(meta.textContent) || null : null,
+    // 글머리의 메타 줄(날짜 · 글쓴이) — 공개 글 페이지가 밤 구역에 적는다
+    metaLine: metaLine || null,
     articleHtml: article.innerHTML,
     css: root.querySelectorAll('head style').map((s) => s.textContent).join('\n'),
   }

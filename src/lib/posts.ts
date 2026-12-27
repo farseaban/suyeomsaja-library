@@ -79,6 +79,3 @@ export function seriesLabel(pos: { name: string; index: number; total: number })
 }
 
 // 읽기 시간 표기 — 띠와 1면 머리기사에 쓴다. 시간이 없는 글은 아무것도 그리지 않는다.
-export function minutesLabel(minutes: number | null): string | null {
-  return minutes ? `약 ${minutes}분` : null
-}

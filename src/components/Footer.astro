@@ -19,7 +19,7 @@ const [descHead, ...descRest] = SITE.description.split(' — ')
       {cats.map((c) => <a href={url(`category/${c.slug}`)}>{c.name} <span class="f-n">{c.count}편</span></a>)}
     </nav>
     <nav class="f-util" aria-label="꼬리말 메뉴">
-      <a href={url('all')}>모든 글</a><a href={url('about')}>소개</a><a href={url('search')}>검색</a><a href={url('rss.xml')}>RSS</a>
+      <a href={url('all')}>모든 글</a><a href={url('about')}>소개</a><a href={url('search')}>검색</a><a href={url('rss.xml')}>RSS</a>{SITE.youtube && <a href={SITE.youtube} rel="me noopener" target="_blank">유튜브</a>}
     </nav>
   </div>
   <div class="wrap f-base"><span>© {new Date().getFullYear()} {SITE.author}</span><span>{SITE.artCredit}</span></div>

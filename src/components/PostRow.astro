@@ -16,5 +16,5 @@ const when = post.date.replaceAll('-', '.')
     <a class="t" href={url(`posts/${post.slug}`)} style={`view-transition-name:t-${post.slug}`}><Title title={post.title} /></a>
     <div class="d">{post.description}</div>
   </div>
-  <span class="when">{when}{post.minutes ? ` · ${post.minutes}분` : ''}</span>
+  <span class="when">{when}</span>
 </li>

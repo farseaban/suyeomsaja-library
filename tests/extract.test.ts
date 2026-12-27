@@ -8,9 +8,8 @@ describe('extractPost', () => {
   const econ = extractPost(read('sample-econ'))
   it('takes the h1 text as title', () => expect(econ.title).toBe('장부의 손실을 읽는 법 — 평가손과 현금'))
   it('takes the meta description', () => expect(econ.description).toMatch(/^장부에 적힌 손실/))
-  it('reads kicker and minutes', () => {
+  it('reads kicker', () => {
     expect(econ.kicker).toBe('숫자 읽기 · 사례로 읽기')
-    expect(econ.minutes).toBe(15)
   })
   it('keeps article inner html with footnote ids and svg untouched', () => {
     expect(econ.articleHtml).toContain('id="cite-1" href="#ref-1"')
@@ -26,14 +25,12 @@ describe('extractPost', () => {
     expect(p.description.endsWith('…')).toBe(true)
   })
   it('reads the meta line as one clean string, and null when the post has none', () => {
-    expect(econ.metaLine).toBe('2026-11-01 · 약 15분 분량 · 글 수염사자')
-    expect(extractPost(read('sample-philo')).metaLine).toBe('2026-10-20 · 약 9분 분량 · 글 수염사자')
+    expect(econ.metaLine).toBe('2026-11-01 · 글 수염사자')
+    expect(extractPost(read('sample-philo')).metaLine).toBe('2026-10-20 · 글 수염사자')
     expect(extractPost(read('sample-nodesc')).metaLine).toBeNull()
-    expect(extractPost('<article><h1>t</h1><div class="meta">\n  2026-01-02 ·\n  약 3분 </div></article>').metaLine).toBe('2026-01-02 · 약 3분')
+    expect(extractPost('<article><h1>t</h1><div class="meta">\n  2026-01-02 ·\n  약 3분 </div></article>').metaLine).toBe('2026-01-02')
   })
-  it('returns null kicker and minutes when absent', () => {
-    const p = extractPost(read('sample-nodesc'))
-    expect(p.minutes).toBeNull()
+  it('returns null kicker when absent', () => {
     expect(extractPost(read('sample-philo')).kicker).toBeNull()
   })
   it('throws without an h1', () => {

@@ -591,7 +591,7 @@ describe('front page', () => {
     expect(a.text).toBe(p.title)
     expect(a.querySelector('.s-tq')).not.toBeNull()
     expect(lead.querySelector('.s-lead-text h1')!.getAttribute('style')).toContain(`view-transition-name:t-${p.slug}`)
-    expect(lead.querySelector('.s-lead-text .when')!.text).toBe(p.date.replaceAll('-', '.') + (p.minutes ? ` · 약 ${p.minutes}분` : ''))
+    expect(lead.querySelector('.s-lead-text .when')!.text).toBe(p.date.replaceAll('-', '.'))
     expect(lead.querySelector('.s-scene canvas.s-orb-canvas')).not.toBeNull()
   })
   it('heads every 최근 글 cell with a field band — field name in ink on the pastel face, reading time on the right', () => {
@@ -611,7 +611,7 @@ describe('front page', () => {
       const cat = band.querySelector('a.s-band-cat')!
       expect(cat.text, p.slug).toBe(p.category)
       expect(cat.getAttribute('href'), p.slug).toBe(`${BASE}category/${p.categorySlug}/`)
-      expect(band.querySelector('.s-band-min')!.text, p.slug).toBe(`약 ${p.minutes}분`)
+      expect(band.querySelector('.s-band-min'), p.slug).toBeNull()
       // 칸 제목은 h3(구역 머리가 h2). 1면에서는 질문 줄만 — 부제는 글 쪽에 둔다(사용자 11/08: 1면 글씨 줄이기)
       const t = cell.querySelector('h3 a')!
       expect(t.text, p.slug).toBe(splitTitle(p.title).q)
@@ -626,14 +626,12 @@ describe('front page', () => {
     expect(root.querySelector('.cell h2')).toBeNull()
     expect(root.querySelector('main p.all')).toBeNull()
   })
-  it('never prints a reading time it does not have', () => {
+  it('never prints a reading time', () => {
     const s = html('index.html')
-    expect(s).not.toContain('null분')
-    expect(s).not.toMatch(/약\s*분/)
+    expect(s).not.toMatch(/약\s*\d*\s*분/)
     expect(s).not.toContain('undefined')
-    // 읽기 시간이 없는 글(픽스처의 대표 글)은 날짜만
+    expect(html('all/index.html')).not.toMatch(/\d분</)
     const p = posts().find((x) => x.featured)!
-    expect(p.minutes).toBeNull()
     expect(front().querySelector('.lead .when')!.text).toBe(p.date.replaceAll('-', '.'))
   })
   it('indexes the fields under 분야별 with the shared shelf', () => {
@@ -654,12 +652,10 @@ describe('front page', () => {
     expect(cat).toMatch(/font-weight:700/)
     expect(cat).toMatch(/letter-spacing:\.06em/)
     expect(cat).toMatch(/text-decoration:none/)
-    const min = of('.s-band-min')
-    expect(min).toMatch(/color:color-mix\(insrgb,var\(--ink\)82%,var\(--c\)\)/)
-    expect(min).toMatch(/font-weight:500/)
-    expect(min).toMatch(/font-variant-numeric:tabular-nums/)
+    // 읽는 시간 칸은 없다(사용자 12/27)
+    expect(siteCss()).not.toContain('.s-band-min')
     // 분야 -ink 색 글자는 띠 안에 쓰지 않는다
-    expect(band + cat + min).not.toContain('--c-ink')
+    expect(band + cat).not.toContain('--c-ink')
   })
   it('lines the cells up on a subgrid with no rule under them, three across, then two, then one', () => {
     const grid = of('.grid')
@@ -871,7 +867,7 @@ describe('post page', () => {
       // 글 템플릿의 클래스 이름을 밤 구역에서 다시 쓰지 않는다
       expect(head.querySelector('.kicker, .meta'), p.slug).toBeNull()
     }
-    expect(post('sample-econ').querySelector('.s-post-meta')!.text).toBe('2026-11-01 · 약 15분 분량 · 글 수염사자')
+    expect(post('sample-econ').querySelector('.s-post-meta')!.text).toBe('2026-11-01 · 글 수염사자')
     expect(post('sample-philo').querySelector('.s-post-kicker')).toBeNull()
     expect(post('sample-nodesc').querySelector('.s-post-meta')).toBeNull()
   })

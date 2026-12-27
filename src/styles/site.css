@@ -38,12 +38,11 @@ h1.s-serif .s-tc{font-family:var(--sans);letter-spacing:-.01em}   /* 줄표 뒤 
 .s-chip{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:var(--radius-s);background:var(--c);color:var(--ink);font-size:var(--t-12);font-weight:700;line-height:1.5;letter-spacing:.04em;white-space:nowrap;text-decoration:none}
 .s-chip::after{content:"";position:absolute;inset:-11px -6px}
 .s-chip:hover{text-decoration:underline;text-underline-offset:3px}
-/* 띠 — 1면 '최근 글' 칸 머리에만. 분야 이름(왼쪽, 터치 높이 44px)과 '약 N분'(오른쪽). 글자는 잉크색 — 분야 -ink 색은 파스텔 위에서 턱걸이라 쓰지 않는다.
+/* 띠 — 1면 '최근 글' 칸 머리에만. 분야 이름(터치 높이 44px). 글자는 잉크색 — 분야 -ink 색은 파스텔 위에서 턱걸이라 쓰지 않는다.
    띠 → 제목 간격은 칸 제목의 위 여백으로 준다(1면 구획) */
 .s-band{display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;padding:0 12px;margin:0;border-radius:var(--radius-s);background:var(--c)}
 .s-band-cat{padding:13px 12px 13px 0;margin:-13px 0;color:var(--ink);font-size:var(--t-12);font-weight:700;line-height:1.5;letter-spacing:.06em;white-space:nowrap;text-decoration:none}
 .s-band-cat:hover{text-decoration:underline;text-underline-offset:3px}
-.s-band-min{color:color-mix(in srgb,var(--ink) 82%,var(--c));font-size:var(--t-12);font-weight:500;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* ── 머리띠 — 두 단: 이름 + 기능 메뉴 / 분야 줄. 밤 위에 놓인다 ── */
 .masthead .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
@@ -137,7 +136,7 @@ h1.s-serif .s-tc{font-family:var(--sans);letter-spacing:-.01em}   /* 줄표 뒤 
   .footer .f-grid{grid-template-columns:1fr;gap:var(--sp-6);padding-top:var(--sp-5)}
   .footer .f-cats{grid-template-columns:1fr 1fr 1fr;gap:0 var(--sp-4)}
   .footer .f-cats a,.footer .f-util a{min-height:44px}
-  .footer .f-util{grid-template-columns:repeat(4,auto);justify-content:start;gap:0 var(--sp-5)}
+  .footer .f-util{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 var(--sp-5)}
 }
 
 /* ── 구역 머리 · 목록 · 서가 ── */
@@ -343,6 +342,8 @@ h1.s-serif .s-tc{font-family:var(--sans);letter-spacing:-.01em}   /* 줄표 뒤 
 .s-author-name a{text-decoration:none}
 .s-author-name a:hover{text-decoration:underline;text-underline-offset:4px}
 .s-author-bio{margin-top:4px;font-size:var(--t-14);line-height:1.65;color:var(--sub)}
+.s-author-links{margin-top:6px;font-size:var(--t-14);font-weight:600}
+.s-author-links a{color:var(--mint-ink);text-decoration:underline;text-underline-offset:4px}
 .s-author-credit{margin-top:2px;font-size:var(--t-12)}
 .post-after{margin-top:var(--sp-6)}
 /* 꼬리표 줄 — 칩 + 코너 링크 */
